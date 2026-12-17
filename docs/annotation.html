@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!--
+  Atlas manual annotation exercise (invitation only).
+  Source of truth: web/annotation.html + web/annotation/ (copied verbatim to docs/ by
+  Quarto through `project: resources` in web/_quarto.yml). This page is deliberately NOT
+  rendered by Quarto: the site-wide Google Analytics and cookie-consent injection cannot be
+  disabled per page. It contains no study data; tasks are fetched after sign-in from
+  Supabase RPCs that only return the signed-in annotator's current item.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co http://127.0.0.1:54321 http://localhost:54321 http://127.0.0.1:54341; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
+<title>Atlas – annotation exercise</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="annotation/vendor/fonts/source-sans-pro.css">
+<link rel="stylesheet" href="annotation/vendor/cosmo-bootstrap.min.css">
+<link rel="stylesheet" href="annotation/annotation.css">
+<script src="annotation/annotation-config.js" defer></script>
+<script src="annotation/vendor/supabase-js-2.120.0.umd.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" defer></script>
+<script src="annotation/annotation.js" defer></script>
+</head>
+<body class="nav-fixed quarto-light annotation-page">
+<a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+<header id="quarto-header" class="fixed-top">
+  <nav class="navbar navbar-expand-lg" data-bs-theme="dark" aria-label="Site">
+    <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+        <a class="navbar-brand" href="./index.html"><span class="navbar-title">Atlas</span></a>
+      </div>
+      <button class="navbar-toggler" type="button" id="nav-toggle" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-nav navbar-nav-scroll me-auto">
+          <li class="nav-item"><a class="nav-link" href="./index.html"><span class="menu-text">Home</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="./talks.html"><span class="menu-text">Talks</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="./datathon.html"><span class="menu-text">Datathon</span></a></li>
+          <li class="nav-item compact">
+            <a class="nav-link" href="https://github.com/etranos/atlas" aria-label="Atlas on GitHub">
+              <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="content annotation-main container-lg" tabindex="-1">
+  <div id="env-banner" class="env-banner" role="note" hidden></div>
+
+  <header class="annotation-header">
+    <h1 class="title">Atlas annotation exercise</h1>
+    <p class="subtitle">Validation of economic activity labels &middot; invitation only</p>
+  </header>
+
+  <div id="session-bar" class="session-bar" hidden>
+    <span>Signed in as <strong id="session-email"></strong></span>
+    <button type="button" id="logout-btn" class="btn btn-sm btn-outline-secondary">Sign out</button>
+  </div>
+
+  <div id="alert" class="alert alert-danger" role="alert" hidden>
+    <span id="alert-text"></span>
+    <button type="button" id="alert-reload" class="btn btn-sm btn-outline-danger ms-2" hidden>Reload current item</button>
+  </div>
+  <p id="status" class="status-line" role="status" aria-live="polite"></p>
+
+  <section id="view-loading" class="view" aria-label="Loading">
+    <p class="text-muted">Loading the annotation exercise&hellip;</p>
+    <noscript><p class="alert alert-warning">This exercise needs JavaScript.</p></noscript>
+  </section>
+
+  <section id="view-config-error" class="view" hidden aria-labelledby="config-error-heading">
+    <h2 id="config-error-heading">The annotation exercise is not available</h2>
+    <p id="config-error-text"></p>
+  </section>
+
+  <section id="view-login" class="view" hidden aria-labelledby="login-heading">
+    <h2 id="login-heading" tabindex="-1">Sign in</h2>
+    <p>This exercise is open to invited annotators only. Use the email address at which you received your invitation.</p>
+    <form id="login-form" class="auth-form" method="post" action="#" autocomplete="on">
+      <div class="mb-3">
+        <label for="login-email" class="form-label">Email</label>
+        <input id="login-email" name="email" type="email" class="form-control" autocomplete="username" required>
+      </div>
+      <div class="mb-3">
+        <label for="login-password" class="form-label">Password</label>
+        <input id="login-password" name="password" type="password" class="form-control" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" id="login-submit">Sign in</button>
+    </form>
+    <p class="mt-3"><button type="button" class="btn btn-link p-0" id="forgot-toggle" aria-expanded="false" aria-controls="reset-form">Forgot your password or need a new link?</button></p>
+    <form id="reset-form" class="auth-form" method="post" action="#" hidden>
+      <div class="mb-3">
+        <label for="reset-email" class="form-label">Email</label>
+        <input id="reset-email" name="email" type="email" class="form-control" autocomplete="username" required>
+      </div>
+      <button type="submit" class="btn btn-outline-primary" id="reset-submit">Send password reset link</button>
+    </form>
+  </section>
+
+  <section id="view-set-password" class="view" hidden aria-labelledby="setpw-heading">
+    <h2 id="setpw-heading" tabindex="-1">Choose your password</h2>
+    <p>Choose a password of at least 10 characters. You will use it with your email address to sign in.</p>
+    <form id="setpw-form" class="auth-form" method="post" action="#">
+      <div class="mb-3">
+        <label for="setpw-1" class="form-label">New password</label>
+        <input id="setpw-1" type="password" class="form-control" autocomplete="new-password" minlength="10" required>
+      </div>
+      <div class="mb-3">
+        <label for="setpw-2" class="form-label">Repeat the new password</label>
+        <input id="setpw-2" type="password" class="form-control" autocomplete="new-password" minlength="10" required>
+      </div>
+      <button type="submit" class="btn btn-primary" id="setpw-submit">Save password and continue</button>
+    </form>
+  </section>
+
+  <section id="view-task" class="view" hidden aria-labelledby="item-heading">
+    <details id="instructions" class="info-block instructions-panel" open>
+      <summary>Instructions</summary>
+      <div class="info-body">
+        <p>Each item shows a short summary of a business webpage as it was archived by the Common Crawl in a given year (2021 or 2024). The summary is what you are asked to judge.</p>
+        <ul>
+          <li><strong>Judge the summary shown.</strong> Both questions are about the economic activity described in the summary. The URL and the Common Crawl record are given for reference. If you open the URL, bear in mind that the website may look different today from how it looked in the collection year.</li>
+          <li><strong>Question 1.</strong> You will see one label. Decide whether it accurately represents the economic activity described in the summary (Yes or No). After you save this answer it is locked.</li>
+          <li><strong>Question 2.</strong> You will then see several labels in random order. Choose the one that best describes the economic activity described in the summary. If the study offers them, use the options below the labels only when no label can reasonably be chosen.</li>
+          <li>There are no right or wrong answers shown, and no feedback is given. Please work on your own and do not discuss items with other annotators.</li>
+          <li>Every answer is saved as soon as you press <em>Save answer</em>. You can sign out at any time and continue later from where you stopped.</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="progress-wrap">
+      <p id="progress-text" class="progress-text"></p>
+      <div id="progress" class="progress" role="progressbar" aria-label="Items completed" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </div>
+
+    <div class="task-grid">
+      <article class="card item-card" aria-labelledby="item-heading">
+        <div class="card-body">
+          <h2 id="item-heading" class="h5 card-title" tabindex="-1">Webpage summary</h2>
+          <p id="item-summary" class="item-summary"></p>
+          <dl class="item-meta">
+            <dt>Collection year</dt><dd id="item-year"></dd>
+            <dt>Historical URL</dt><dd id="item-url" class="breakable"></dd>
+            <dt>Common Crawl record</dt><dd id="item-cc" class="breakable"></dd>
+          </dl>
+        </div>
+      </article>
+
+      <div class="question-panel">
+        <form id="q1-form" class="question-form" method="post" action="#" hidden>
+          <p class="stage-label">Question 1 of 2</p>
+          <p class="label-under-review">Label: <strong id="q1-label"></strong></p>
+          <fieldset>
+            <legend id="q1-legend" class="question-text"></legend>
+            <div class="choice-list" id="q1-options">
+              <label class="choice"><input type="radio" name="q1" value="yes" required> <span>Yes</span></label>
+              <label class="choice"><input type="radio" name="q1" value="no" required> <span>No</span></label>
+            </div>
+          </fieldset>
+          <p class="form-hint">Once saved, this answer cannot be changed.</p>
+          <button type="submit" class="btn btn-primary" id="q1-submit" disabled>Save answer</button>
+        </form>
+
+        <form id="q2-form" class="question-form" method="post" action="#" hidden>
+          <p class="stage-label">Question 2 of 2</p>
+          <fieldset>
+            <legend id="q2-legend" class="question-text"></legend>
+            <div class="choice-list" id="q2-options"></div>
+            <div id="q2-exceptions-wrap" hidden>
+              <p class="exceptions-heading" id="q2-exceptions-heading">If none of the labels can be chosen:</p>
+              <div class="choice-list" id="q2-exceptions" aria-describedby="q2-exceptions-heading"></div>
+            </div>
+          </fieldset>
+          <p class="form-hint">Choose one option. Once saved, this answer cannot be changed.</p>
+          <button type="submit" class="btn btn-primary" id="q2-submit" disabled>Save answer</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-done" class="view" hidden aria-labelledby="done-heading">
+    <h2 id="done-heading" tabindex="-1"></h2>
+    <p id="done-text"></p>
+  </section>
+
+  <section class="info-sections" aria-label="Information">
+    <details id="privacy" class="info-block">
+      <summary>Privacy notice</summary>
+      <div class="info-body">
+        <p>We record your answers, the time at which each answer was saved (server time) and the version of this page, linked to a pseudonymous annotator code. Your email address is used only to sign you in and is kept by the authentication service; it is not included in the research data.</p>
+        <p>The study data are stored in a managed database service (Supabase) in its London (UK) region. [<em>Retention period and deletion policy to be confirmed by the study team before launch.</em>]</p>
+        <p>This page uses no analytics, advertising or tracking. It keeps two things in your browser&rsquo;s local storage: your sign-in session, until you sign out, and whether you have collapsed the instructions, so that they stay collapsed on your next visit.</p>
+        <p>To ask about your data, or to withdraw, contact the study team.</p>
+      </div>
+    </details>
+    <p class="contact-line">Study team contact: <span id="contact"></span></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left"><p>&copy; Copyright 2025, Author</p></div>
+    <div class="nav-footer-center"></div>
+    <div class="nav-footer-right"><p>This website is built with <a href="https://quarto.org/">Quarto</a>.</p></div>
+  </div>
+</footer>
+</body>
+</html>

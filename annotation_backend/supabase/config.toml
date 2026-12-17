@@ -1,0 +1,26 @@
+# Supabase CLI configuration for LOCAL development (`supabase start`), fictional data only.
+# Hosted projects are configured in the dashboard (see annotation_backend/README.md).
+# Untested here: the Supabase CLI/Docker were not available when this file was written.
+project_id = "atlas-annotation"
+
+[api]
+port = 54321
+# Only `public` is exposed; the annotation schemas must stay private.
+schemas = ["public", "graphql_public"]
+
+[db]
+port = 54322
+major_version = 17
+
+[studio]
+port = 54323
+
+[auth]
+site_url = "http://127.0.0.1:4321/annotation.html"
+additional_redirect_urls = ["http://127.0.0.1:4321/annotation.html", "http://localhost:4321/annotation.html"]
+enable_signup = false
+jwt_expiry = 3600
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false

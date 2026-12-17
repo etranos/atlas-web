@@ -1,0 +1,25 @@
+label_id,label
+DEMO-M01,Manufacture of industrial valves and fittings
+DEMO-M02,Manufacture of bicycles
+DEMO-M03,Industrial engineering consultancy
+DEMO-M04,Manufacture of furniture
+DEMO-M05,Metal fabrication and welding
+DEMO-M06,Manufacture of food packaging
+DEMO-H01,Cafe and coffee shop
+DEMO-H02,Restaurant and takeaway
+DEMO-H03,Bakery retail
+DEMO-H04,Hotel and guest house accommodation
+DEMO-H05,Event catering
+DEMO-H06,Public house and bar
+DEMO-D01,General medical practice
+DEMO-D02,Specialist dermatology services
+DEMO-D03,Beauty and spa treatments
+DEMO-D04,Dental practice
+DEMO-D05,Physiotherapy services
+DEMO-D06,Pharmacy
+DEMO-R01,Retail of bicycles and accessories
+DEMO-R02,Bicycle repair services
+DEMO-R03,Online clothing retail
+DEMO-R04,Hardware and DIY retail
+DEMO-R05,Second-hand furniture retail
+DEMO-R06,Wholesale of building materials

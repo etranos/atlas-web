@@ -1,0 +1,246 @@
+/* Atlas annotation page: complements the vendored Quarto Cosmo theme. */
+
+.annotation-page {
+  padding-top: 4.5rem; /* fixed navbar (Quarto computes this with JS on other pages) */
+}
+
+.annotation-main {
+  max-width: 1100px;
+  padding-bottom: 2rem;
+}
+
+.annotation-header .title {
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.annotation-header .subtitle {
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 2000;
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Clear, consistent keyboard focus. */
+:focus-visible {
+  outline: 3px solid #1f4db5;
+  outline-offset: 2px;
+}
+.choice input:focus-visible {
+  outline-offset: 1px;
+}
+
+.env-banner {
+  margin: 0.5rem 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 2px dashed #b35c00;
+  border-radius: 0.375rem;
+  background: repeating-linear-gradient(-45deg, #fff4e5, #fff4e5 12px, #ffe8cc 12px, #ffe8cc 24px);
+  color: #5c2e00;
+  font-weight: 700;
+}
+
+.session-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: #495057;
+}
+
+.status-line {
+  min-height: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #2f6b3a;
+}
+
+.auth-form {
+  max-width: 26rem;
+}
+
+.progress-wrap {
+  margin-bottom: 1rem;
+}
+.progress-text {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (min-width: 992px) {
+  .task-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+.item-card .card-title {
+  margin-bottom: 0.75rem;
+}
+/* The text being judged: a warm box, distinct from the blue label box. */
+.item-summary {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.5;
+  background: #fff4d6;
+  border-left: 4px solid #e0a100;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.item-meta {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.item-meta dt {
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+.item-meta dd {
+  margin-bottom: 0;
+}
+.breakable {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-family: var(--bs-font-monospace);
+  font-size: 0.875rem;
+}
+
+.question-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.stage-label {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+.question-text {
+  float: none;
+  width: 100%;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0.75rem;
+}
+.label-under-review {
+  font-size: 1.1rem;
+  padding: 0.6rem 0.8rem;
+  background: #f1f6fd;
+  border-radius: 0.375rem;
+  margin-bottom: 0.75rem;
+}
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  background: #fff;
+}
+.choice input {
+  margin-top: 0.3rem;
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.choice:hover {
+  border-color: #2780e3;
+}
+.choice:has(input:checked) {
+  border-color: #2780e3;
+  background: #eaf2fd;
+  box-shadow: inset 4px 0 0 #2780e3;
+}
+.choice:has(input:disabled) {
+  cursor: progress;
+  opacity: 0.75;
+}
+.exceptions-heading {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 0.95rem;
+  color: #495057;
+}
+.form-hint {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.info-sections {
+  margin-top: 2rem;
+  border-top: 1px solid #dee2e6;
+  padding-top: 1rem;
+}
+.info-block {
+  margin-bottom: 0.75rem;
+}
+.info-block summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.info-body {
+  padding: 0.5rem 0 0 0.25rem;
+}
+/* Instructions sit above the item; open on every page load, collapsible. */
+.instructions-panel {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  background: #f8f9fa;
+}
+.instructions-panel .info-body ul {
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+}
+.instructions-panel .info-body li + li {
+  margin-top: 0.35rem;
+}
+.contact-line {
+  color: #495057;
+}
+
+.gh-icon {
+  vertical-align: -0.125em;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 575.98px) {
+  .annotation-page {
+    padding-top: 4rem;
+  }
+  .question-text {
+    font-size: 1.1rem;
+  }
+}

@@ -1,0 +1,42 @@
+# =============================================================================
+# FICTIONAL DEMO STUDY - for local development and testing only.
+# Every research parameter below is a placeholder that the research team must
+# set (and confirm) in a separate production study file before launch.
+# =============================================================================
+
+[study]
+study_id = "atlas-demo"                       # lowercase, 3-64 chars; new id per protocol version
+title = "Atlas label validation (FICTIONAL DEMO)"
+protocol_version = "demo-2026-12-08"           # bump for any change to wording, candidates or design
+allowed_years = [2021, 2024]
+
+[questions]
+# Canonical wording (atlas_annotation/protocol.py). Omit to use it; overriding
+# requires --allow-wording-change and a new protocol_version.
+q1 = "Do you think this label accurately represents the economic activity described in the summary?"
+q2 = "Which of the following labels best describes the economic activity described in the summary?"
+
+[candidates]
+k = 5                                          # demo default; CONFIRM final k with the team
+embedding_model = "FICTIONAL synthetic vectors (examples/make_demo_embeddings.py)"
+taxonomy_version = "FICTIONAL-DEMO-TAXONOMY-1"
+# Exceptional Q2 answers shown after the k labels. CONFIRM with the team; use
+# exception_options = [] for none.
+exception_options = [
+  { code = "none_of_these", label = "None of these labels fits the summary" },
+  { code = "insufficient_information", label = "The summary does not give enough information to choose" },
+]
+
+[sampling]
+seed = 20261208
+default_n_per_cell = 2                         # n_h for every year x stratum cell...
+on_insufficient = "error"                      # 'error' or 'census' when n_h > N_h
+
+[sampling.n_per_cell]                           # ...unless overridden here ("YEAR|STRATUM" = n_h)
+"2021|Manufacturing" = 3
+
+[assignment]
+raters_per_item = 2                            # demo default overlap; CONFIRM with the team
+seed = 7
+annotators = ["R01", "R02", "R03"]             # pseudonyms only - never emails or names
+# max_items_per_annotator = 40                 # optional capacity limit

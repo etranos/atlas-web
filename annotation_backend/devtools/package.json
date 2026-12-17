@@ -1,0 +1,13 @@
+{
+  "name": "atlas-annotation-devtools",
+  "private": true,
+  "description": "LOCAL DEVELOPMENT/TESTING ONLY: PGlite (PostgreSQL 17.5 in WebAssembly) database server for the Atlas annotation emulator. Never deployed.",
+  "type": "module",
+  "scripts": {
+    "db": "node pglite_server.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.4.6",
+    "@electric-sql/pglite-socket": "0.1.6"
+  }
+}

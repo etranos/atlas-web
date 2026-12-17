@@ -1,0 +1,3 @@
+# Admin/offline scripts (run on a trusted machine only). Python >= 3.11.
+psycopg[binary]==3.2.13
+numpy==2.5.5

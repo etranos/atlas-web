@@ -1,6 +1,11 @@
 project:
   type: website
   output-dir: ../docs
+  # Annotation exercise: a standalone static page (no analytics), copied verbatim
+  # into docs/ on every render. Not linked from the navbar; see annotation_backend/README.md.
+  resources:
+    - annotation.html
+    - annotation/
 
 website:
   title: "Atlas"

@@ -6,3 +6,18 @@
 .Ruserdata
 
 /.quarto/
+
+# --- Atlas annotation exercise: private data and secrets (never commit) ---
+.env.*
+!.env.example
+*.env
+private_data/
+**/exports/
+**/invite_links_*.csv
+annotation_backend/.venv/
+annotation_backend/**/__pycache__/
+annotation_backend/.pytest_cache/
+annotation_backend/devtools/node_modules/
+annotation_backend/supabase/.temp/
+annotation_backend/supabase/.branches/
+annotation_backend/test-results/
